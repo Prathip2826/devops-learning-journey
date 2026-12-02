@@ -44,5 +44,5 @@ devops-learning-journey/
 ```
 
 ## 📬 Connect
-- LinkedIn: [your-linkedin-url](https://www.linkedin.com/in/your-profile)
-- GitHub: [@your-username](https://github.com/your-username)
+- LinkedIn: [your-linkedin-url](https://www.linkedin.com/in/prathip-raja-a9a179330/)
+- GitHub: [@your-username](https://github.com/Prathip2826)
