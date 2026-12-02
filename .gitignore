@@ -1,0 +1,17 @@
+# Secrets
+.env
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+
+# Generated
+reports/
+*.tar.gz
+*.sha256
+*.bak
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/

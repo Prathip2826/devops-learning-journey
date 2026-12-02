@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# =============================================================================
+# commit-msg hook - enforces Conventional Commits format
+# Valid  : feat: add login | fix(api): handle timeout | docs: update readme
+# Install: cp hooks/commit-msg .git/hooks/commit-msg && chmod +x .git/hooks/commit-msg
+# =============================================================================
+MSG=$(head -n1 "$1")
+REGEX='^(feat|fix|docs|style|refactor|test|chore|ci|build|perf|revert|merge)(\([a-z0-9-]+\))?: .{3,72}$'
+
+if [[ "$MSG" =~ ^Merge|^Revert ]]; then exit 0; fi
+
+if ! [[ "$MSG" =~ $REGEX ]]; then
+  echo "Invalid commit message: \"$MSG\""
+  echo "Use: <type>(optional-scope): <description>"
+  echo "Types: feat fix docs style refactor test chore ci build perf revert"
+  echo "Example: feat(linux): add backup rotation script"
+  exit 1
+fi
