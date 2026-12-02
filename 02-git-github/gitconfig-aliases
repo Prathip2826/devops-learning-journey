@@ -1,0 +1,25 @@
+# Useful Git aliases - add with:  git config --global include.path ~/path/to/gitconfig-aliases
+# or copy the [alias] block into ~/.gitconfig
+[alias]
+    st   = status -sb
+    co   = checkout
+    sw   = switch
+    br   = branch -vv
+    cm   = commit -m
+    amend = commit --amend --no-edit
+    lg   = log --oneline --graph --decorate --all
+    last = log -1 --stat
+    unstage = restore --staged
+    undo = reset --soft HEAD~1
+    cleanup = "!git branch --merged main | grep -v 'main' | xargs -r git branch -d"
+    whoami = "!git config user.name && git config user.email"
+
+[core]
+    editor = nano
+    autocrlf = input
+
+[pull]
+    rebase = true
+
+[init]
+    defaultBranch = main

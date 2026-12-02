@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+# =============================================================================
+# pre-commit hook - blocks commits that contain secrets or very large files
+# Install: cp hooks/pre-commit .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit
+# Skip once (not recommended): git commit --no-verify
+# =============================================================================
+MAX_SIZE_KB=5000
+FAILED=0
+
+PATTERNS=(
+  'AKIA[0-9A-Z]{16}'                      # AWS access key ID
+  'aws_secret_access_key'
+  '-----BEGIN (RSA|OPENSSH|EC) PRIVATE KEY-----'
+  'ghp_[A-Za-z0-9]{36}'                   # GitHub personal token
+  'password[[:space:]]*=[[:space:]]*[^[:space:]]+'
+)
+
+FILES=$(git diff --cached --name-only --diff-filter=ACM)
+[ -z "$FILES" ] && exit 0
+
+for file in $FILES; do
+  [ -f "$file" ] || continue
+  case "$file" in */hooks/*) continue ;; esac   # don't scan the hook scripts themselves
+
+  # Block .env and key files entirely
+  case "$file" in
+    *.env|.env|*.pem|*.key|id_rsa|id_ed25519)
+      echo "BLOCKED: $file looks like a secret file. Add it to .gitignore."
+      FAILED=1; continue ;;
+  esac
+
+  # Size check
+  size_kb=$(( $(wc -c < "$file") / 1024 ))
+  if [ "$size_kb" -gt "$MAX_SIZE_KB" ]; then
+    echo "BLOCKED: $file is ${size_kb}KB (limit ${MAX_SIZE_KB}KB)"
+    FAILED=1
+  fi
+
+  # Secret pattern check on staged content (docs skipped: they contain examples)
+  case "$file" in *.md) continue ;; esac
+  for p in "${PATTERNS[@]}"; do
+    if git show ":$file" | grep -Eiq -- "$p"; then
+      echo "BLOCKED: possible secret in $file (pattern: $p)"
+      FAILED=1
+    fi
+  done
+done
+
+if [ "$FAILED" -eq 1 ]; then
+  echo "Commit rejected by pre-commit hook. Fix the issues above."
+  exit 1
+fi
+echo "pre-commit: no secrets or large files found ✔"

@@ -1,0 +1,16 @@
+2026-12-02 09:00:01 INFO  [main] Server started on port 8080
+2026-12-02 09:00:05 INFO  [db] Connected to PostgreSQL at 10.0.0.20:5432
+2026-12-02 09:15:22 INFO  [auth] User login: ravi
+2026-12-02 09:20:41 WARN  [jvm] Memory usage 82%
+2026-12-02 09:31:10 ERROR [db] Database connection failed: timeout after 30s
+2026-12-02 09:31:40 INFO  [db] Reconnected to PostgreSQL
+2026-12-02 10:02:30 INFO  [auth] User login: priya
+2026-12-02 10:05:12 ERROR [payment] Timeout calling payment API (https://pay.example.com)
+2026-12-02 10:05:13 WARN  [payment] Retrying payment request (1/3)
+2026-12-02 10:05:20 INFO  [payment] Payment success order_id=4512
+2026-12-02 10:45:00 WARN  [disk] /var/log usage 88%
+2026-12-02 11:10:44 ERROR [auth] Invalid token for user: unknown
+2026-12-02 11:10:45 ERROR [auth] Invalid token for user: unknown
+2026-12-02 11:30:00 INFO  [cron] Nightly report job queued
+2026-12-02 12:00:00 ERROR [db] Database connection failed: too many connections
+2026-12-02 12:00:02 INFO  [main] Health check OK
