@@ -24,7 +24,7 @@ Become a DevOps & Cloud Engineer by building real, documented projects, one tool
 |---|--------|-----------|--------|
 | 01 | [Linux & Bash](01-linux/README.md) | 5 automation scripts, log analysis, troubleshooting scenarios | ✅ Done |
 | 02 | [Git & GitHub](02-git-github/README.md) | Practice lab, secret-scanning hooks, branching strategies | ✅ Done |
-| 03 | Docker | Images, Compose, multi-stage builds | ⏳ In progress |
+| 03 | Docker | Images, Compose, multi-stage builds | ✅ Done |
 | 04 | CI/CD | GitHub Actions, Jenkins, SonarQube, Trivy | 🔜 |
 | 05 | AWS | EC2, S3, IAM, VPC, ELB, RDS | 🔜 |
 | 06 | Terraform | Infrastructure as Code on AWS | 🔜 |
